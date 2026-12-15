@@ -173,6 +173,9 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .brands{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 40px}
 .brands button{min-height:46px;padding:0 18px 0 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600}
 .brands button i{width:22px;height:22px;border-radius:50%}
+.brands button{position:relative;overflow:hidden}
+.brands.tick button[aria-pressed=true]::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:currentColor;opacity:.7;transform-origin:left;animation:btick 3s linear}
+@keyframes btick{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .brands button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
 .fan{display:flex;justify-content:center;gap:clamp(12px,3vw,40px);overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 30px}
 .fan .phone{scroll-snap-align:center}
@@ -581,13 +584,18 @@ const BR=[['Aurelia','#0b4f5c','#ff6a4d','Aurelia Serena'],['Nordlys','#2a4f8a',
 const brands=$('#brands');
 brands.innerHTML=BR.map((b,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}"><i style="background:linear-gradient(135deg,${b[1]} 50%,${b[2]} 50%)"></i>${b[0]}</button>`).join('');
 const GREET=['Good morning, Elena','God morgen, Elena','Buongiorno, Elena'],ASH=['Ashore','Shore days','A terra'],ACC=['Onboard account','Your tab','Il conto'];
-brands.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.i,br=BR[k];
+let bk=0,auto=!RM,avis=false,tm=0,wait=true;
+function brand(k){bk=k;const b=brands.children[k],br=BR[k];
   brands.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
   $('#app').dataset.b=br[0].toLowerCase();
   document.querySelectorAll('#fan .scr').forEach(s=>{s.style.setProperty('--a',br[1]);s.style.setProperty('--c',br[2])});
   const bn=document.querySelectorAll('#fan .bn');bn[0].textContent=br[3]+' · Day 7';bn[1].textContent=br[0]+' · Santorini, day 9';bn[2].textContent=br[0]+' · Stateroom 8114';
   const h=document.querySelectorAll('#fan .apph h4');h[0].textContent=GREET[k];h[1].textContent=ASH[k];h[2].textContent=ACC[k];
-});
+  brands.classList.remove('tick');void brands.offsetWidth;clearTimeout(tm);
+  if(auto){brands.classList.add('tick');tm=setTimeout(()=>{if(avis&&!document.hidden)brand((bk+1)%BR.length);else{wait=true;brands.classList.remove('tick')}},3000)}
+}
+brands.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;auto=false;clearTimeout(tm);brand(+b.dataset.i)});
+new IntersectionObserver(es=>{avis=es[es.length-1].isIntersecting;if(avis&&auto&&wait){wait=false;brand(bk)}},{threshold:.3}).observe($('#fan'));
 
 /* ---------- stats ---------- */
 {const st=$('#stats');st.querySelectorAll('.st').forEach((e,k)=>e.style.transitionDelay=k*120+'ms');
