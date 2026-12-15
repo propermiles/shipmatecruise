@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Marketing website for Shipmate, a fictional white-label mobile app that cruise lines give their passengers. It features an interactive 3D exploded cruise ship you can rotate and pull apart deck by deck, an animated Mediterranean voyage map from Barcelona to Athens, and live food-order tracking from galley to sun lounger, all shown inside phone mockups that each hold their own live 3D scene. Deep sea teal and white with coral accents, luxury travel and SaaS landing page style.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#071a1f);--ink:light-dark(#0b2228,#ecf2f0);--mut:light-dark(#4b6168,#9fb4b6);--line:light-dark(#dfe7e6,#1d3a41);--card:light-dark(#f3f7f6,#0d252b);--sea:#06262e;--sea2:#0b3640;--coral:#ff6a4d;--glass:#8fd9cc;--ivory:#fbf9f5;--serif:"Cormorant Garamond",Georgia,serif;--sans:Manrope,system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -59,8 +59,8 @@ nav.top .btn{min-height:42px;padding:0 18px;font-size:15px}
 .lbl i{width:7px;height:7px;border-radius:50%;background:currentColor;order:2;margin-left:-8px}
 .lbl.on{color:var(--coral)}
 .ctrl{position:absolute;left:0;bottom:0;right:240px;display:flex;flex-direction:column;gap:12px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
-.chips button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(6,38,46,.6);color:#d9e6e5;font-size:14px;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding-bottom:2px}.chips span{font-size:14px;color:#9fb9bb;margin-right:6px}
+.chips button{flex:none;min-height:36px;min-width:44px;padding:0 10px;font-size:13px!important;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(6,38,46,.6);color:#d9e6e5;font-size:14px;cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--coral);border-color:var(--coral);color:#fff}
 .slider{display:flex;align-items:center;gap:14px;font-size:14px;color:#9fb9bb}
 input[type=range]{-webkit-appearance:none;appearance:none;flex:1;max-width:280px;height:44px;background:transparent}
@@ -156,6 +156,62 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .fan{display:flex;justify-content:center;gap:clamp(12px,3vw,40px);overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 30px}
 .fan .phone{scroll-snap-align:center}
 .fan .phone:not(:nth-child(2)){margin-top:34px}
+/* brand themes */
+.suite{position:relative;overflow:hidden;transition:color .6s}
+.suite .wrap{position:relative;z-index:1}
+.bgl{position:absolute;inset:0;opacity:0;transition:opacity .8s ease;pointer-events:none}
+.bgA{background:var(--card)}
+.bgN{background:radial-gradient(55% 45% at 18% 0%,rgba(94,242,181,.38),transparent 70%),radial-gradient(45% 50% at 80% 8%,rgba(122,132,255,.38),transparent 70%),radial-gradient(40% 40% at 50% 100%,rgba(63,167,214,.25),transparent 70%),linear-gradient(180deg,#071428,#040b18)}
+.bgN::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:#030913;clip-path:polygon(0 60%,12% 20%,22% 55%,34% 10%,48% 58%,60% 25%,72% 60%,84% 15%,100% 50%,100% 100%,0 100%)}
+.bgM{background:radial-gradient(circle at 90% 62%,#ffd7a8 0 110px,transparent 111px),repeating-radial-gradient(circle at 50% 140%,transparent 0 38px,rgba(255,255,255,.07) 38px 40px),linear-gradient(180deg,#c4613f,#9c3f2c)}
+#app[data-b=aurelia] .bgA,#app[data-b=nordlys] .bgN,#app[data-b=marea] .bgM{opacity:1}
+#app[data-b=nordlys]{color:#e9f1ff;--mut:#a8b8d8;--line:#24365a;--ink:#e9f1ff;--bg:#0a1730}
+#app[data-b=marea]{color:#fff6ee;--mut:#ffe1d0;--line:rgba(255,255,255,.35);--ink:#fff6ee;--bg:#a84730}
+#app[data-b=marea] h2{font-family:"Playfair Display",Georgia,serif;font-style:italic}
+#app[data-b=nordlys] h2{font:800 clamp(30px,3.6vw,46px)/1.05 var(--sans);letter-spacing:-.03em}
+.fan{perspective:1600px;padding:30px 20px 50px}
+.fan .phone{transition:transform .8s cubic-bezier(.2,.8,.2,1),margin .8s cubic-bezier(.2,.8,.2,1)}
+.scr,.scr .card,.scr .apph,.scr .tabbar,.scr .sb,.sunset{transition:background .6s,color .6s,border-radius .6s,border-color .6s,box-shadow .6s}
+@media(min-width:901px){
+#app[data-b=nordlys] .fan .phone{margin-top:0}
+#app[data-b=nordlys] .fan .phone:nth-child(1){transform:rotateY(24deg) translateZ(-40px)}
+#app[data-b=nordlys] .fan .phone:nth-child(2){transform:translateZ(60px) translateY(-14px)}
+#app[data-b=nordlys] .fan .phone:nth-child(3){transform:rotateY(-24deg) translateZ(-40px)}
+#app[data-b=marea] .fan{gap:0}
+#app[data-b=marea] .fan .phone{margin-top:40px}
+#app[data-b=marea] .fan .phone:nth-child(1){transform:rotate(-8deg) translateX(50px)}
+#app[data-b=marea] .fan .phone:nth-child(2){transform:translateY(-36px) scale(1.06);z-index:2;margin-top:0}
+#app[data-b=marea] .fan .phone:nth-child(3){transform:rotate(8deg) translateX(-50px)}
+}
+/* Nordlys screens */
+#app[data-b=nordlys] #fan .scr{background:linear-gradient(180deg,#0e2142,#081428);color:#e6eefc}
+#app[data-b=nordlys] #fan .card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);border-radius:10px}
+#app[data-b=nordlys] #fan .apph h4{font:800 23px/1.1 var(--sans);letter-spacing:-.03em}
+#app[data-b=nordlys] #fan .k,#app[data-b=nordlys] #fan .apph small{color:#8fa3c4}
+#app[data-b=nordlys] #fan .big{font:800 22px/1.05 var(--sans);letter-spacing:-.02em}
+#app[data-b=nordlys] #fan .tabbar{background:#081428;border-top-color:rgba(255,255,255,.08);color:#6f83a6}
+#app[data-b=nordlys] #fan .bk{color:#06121f;border-radius:6px}
+#app[data-b=nordlys] #fan .thumb{border-radius:6px;filter:saturate(.6) brightness(.8)}
+#app[data-b=nordlys] #fan .sunset{border-radius:10px;background:radial-gradient(70% 60% at 30% 30%,rgba(94,242,181,.75),transparent 70%),radial-gradient(60% 60% at 75% 20%,rgba(140,120,255,.6),transparent 70%),linear-gradient(180deg,#0b1730,#14284f)}
+#app[data-b=nordlys] #fan .sunset::before{left:0;right:0;top:auto;bottom:0;width:auto;height:46px;border-radius:0;background:#050d1c;clip-path:polygon(0 50%,15% 10%,28% 55%,45% 0,60% 50%,75% 20%,100% 60%,100% 100%,0 100%)}
+#app[data-b=nordlys] #fan .sunset::after{display:none}
+#app[data-b=nordlys] #fan .fb i{background:#3f5f8f}#app[data-b=nordlys] #fan .fb:first-child i{background:var(--c)}
+/* Marea screens */
+#app[data-b=marea] #fan .scr{background:#f6e7d8;color:#3a1019}
+#app[data-b=marea] #fan .sb{background:#5a1e2c;color:#fff}
+#app[data-b=marea] #fan .apph{background:#5a1e2c;color:#fff;padding:6px 20px 22px;border-radius:0 0 30px 30px;margin-bottom:12px}
+#app[data-b=marea] #fan .apph small{color:#e8b4a0}
+#app[data-b=marea] #fan .apph h4{font:italic 700 27px/1.05 "Playfair Display",Georgia,serif}
+#app[data-b=marea] #fan .big{font:italic 700 22px/1.05 "Playfair Display",Georgia,serif}
+#app[data-b=marea] #fan .card{background:#fffaf4;border-color:transparent;border-radius:26px;box-shadow:0 8px 22px rgba(90,30,44,.1)}
+#app[data-b=marea] #fan .k{color:#9a5a4c}
+#app[data-b=marea] #fan .bk{border-radius:99px;padding:4px 14px}
+#app[data-b=marea] #fan .thumb{border-radius:999px 999px 14px 14px}
+#app[data-b=marea] #fan .sunset{border-radius:200px 200px 26px 26px;background:linear-gradient(180deg,#f2b48f 0%,#d98a6c 58%,#5a1e2c 58%,#3a1019 100%)}
+#app[data-b=marea] #fan .sunset::before{left:50%;margin-left:-26px;top:30px;width:52px;height:52px;background:#fff0d6}
+#app[data-b=marea] #fan .sunset::after{top:70px;height:6px;background:repeating-linear-gradient(90deg,rgba(255,240,214,.5) 0 18px,transparent 18px 30px)}
+#app[data-b=marea] #fan .tabbar{margin:0 14px 16px;border:0;border-radius:999px;background:#3a1019;color:#c99383;padding:10px 8px}
+#app[data-b=marea] #fan .tabbar span.on{color:#ffd2bd}
 .sunset{height:120px;border-radius:16px;background:linear-gradient(180deg,#f7b267 0%,#f4845f 45%,#3d7d8a 46%,#0b4f5c 100%);position:relative;overflow:hidden}
 .sunset::before{content:"";position:absolute;left:58%;top:24px;width:42px;height:42px;border-radius:50%;background:#fff1c9}
 .sunset::after{content:"";position:absolute;left:0;right:0;top:53px;height:10px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 10px,transparent 10px 22px)}
@@ -310,7 +366,8 @@ footer a{text-decoration:none}
   </div>
 </section>
 
-<section class="band suite" id="app">
+<section class="band suite" id="app" data-b="aurelia">
+  <div class="bgl bgA"></div><div class="bgl bgN"></div><div class="bgl bgM"></div>
   <div class="wrap">
     <h2>Your line's name on the icon. Ours stays below deck.</h2>
     <p class="lede">Shipmate ships under your brand, colours and tone of voice. Switch between three lines below.</p>
@@ -441,7 +498,7 @@ function plan(i){
   $('#dkWalk').textContent=(1+i%3)+' min to '+d.z[0][0].toLowerCase();
 }
 const chips=$('#chips');
-chips.innerHTML=DECKS.map((d,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===sel}">${d.chip}</button>`).join('');
+chips.innerHTML='<span>Deck</span>'+DECKS.map((d,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===sel}" aria-label="${d.chip}">${d.chip.replace(/^Decks? /,'')}</button>`).join('');
 let onSelect=()=>{};
 function select(i){sel=i;chips.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));plan(i);onSelect(i)}
 chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)select(+b.dataset.i)});
@@ -498,13 +555,16 @@ new IntersectionObserver(es=>{ovis=es[0].isIntersecting},{threshold:.2}).observe
 if(!RM){let last=0;const lp=ts=>{if(ovis){op+=Math.min(50,ts-(last||ts))/16000;if(op>1.15)op=0;setO(Math.min(1,op))}last=ts;requestAnimationFrame(lp)};requestAnimationFrame(lp)}
 
 /* ---------- brands ---------- */
-const BR=[['Aurelia','#0b4f5c','#ff6a4d','Aurelia Serena'],['Nordlys','#1b3a6b','#3fa7d6','Nordlys Polaris'],['Marea','#5a1e2c','#d98a6c','Marea Luce']];
+const BR=[['Aurelia','#0b4f5c','#ff6a4d','Aurelia Serena'],['Nordlys','#2a4f8a','#5ef2b5','Nordlys Polaris'],['Marea','#5a1e2c','#c4613f','Marea Luce']];
 const brands=$('#brands');
 brands.innerHTML=BR.map((b,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}"><i style="background:linear-gradient(135deg,${b[1]} 50%,${b[2]} 50%)"></i>${b[0]}</button>`).join('');
-brands.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const br=BR[+b.dataset.i];
+const GREET=['Good morning, Elena','God morgen, Elena','Buongiorno, Elena'],ASH=['Ashore','Shore days','A terra'],ACC=['Onboard account','Your tab','Il conto'];
+brands.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.i,br=BR[k];
   brands.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $('#app').dataset.b=br[0].toLowerCase();
   document.querySelectorAll('#fan .scr').forEach(s=>{s.style.setProperty('--a',br[1]);s.style.setProperty('--c',br[2])});
   const bn=document.querySelectorAll('#fan .bn');bn[0].textContent=br[3]+' · Day 7';bn[1].textContent=br[0]+' · Santorini, day 9';bn[2].textContent=br[0]+' · Stateroom 8114';
+  const h=document.querySelectorAll('#fan .apph h4');h[0].textContent=GREET[k];h[1].textContent=ASH[k];h[2].textContent=ACC[k];
 });
 
 /* ---------- stats ---------- */
